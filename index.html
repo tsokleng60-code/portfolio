@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THY Sokleng - Portfolio</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<style>
+:root{--primary:#1d4ed8;--accent:#38bdf8;--bg:#f8fafc;--card:#ffffff;--text:#0f172a;--muted:#475569;--border:#e2e8f0}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Khmer OS Siemreap','Khmer OS Battambang','Leelawadee UI','Segoe UI',sans-serif}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);line-height:1.7}
+.c{max-width:1000px;margin:0 auto;padding:0 24px}
+
+header{background:rgba(15,23,42,0.95);backdrop-filter:blur(10px);color:#fff;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,.1)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-size:1.2rem;font-weight:700;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo span{color:var(--accent)}
+.nav-r{display:flex;align-items:center;gap:16px}
+.links{display:flex;align-items:center;gap:20px}
+.links a{color:#cbd5e1;text-decoration:none;font-weight:500;font-size:.95rem;transition:.2s}
+.links a:hover{color:#fff}
+.links .btn-c{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;padding:8px 18px;border-radius:10px;font-weight:600}
+.lang{background:rgba(255,255,255,.12);border-radius:10px;display:flex;padding:3px}
+.lang button{border:none;padding:5px 11px;font-weight:700;cursor:pointer;border-radius:7px;background:transparent;color:#cbd5e1;transition:.2s}
+.lang button.active{background:#fff;color:#0f172a}
+.m-btn{display:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:6px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+.m-menu{display:none;background:#0f172a;padding:16px 24px;flex-direction:column;gap:10px;border-top:1px solid rgba(255,255,255,.1)}
+.m-menu.show{display:flex}
+.m-menu a{color:#e2e8f0;text-decoration:none;padding:10px;border-radius:8px;font-weight:600}
+
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#1d4ed8 100%);color:#fff;padding:70px 0 85px}
+.hero-inner{max-width:680px}
+.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.3);margin-bottom:20px;background:#334155}
+.badge{display:inline-block;background:rgba(56,189,248,.15);color:#7dd3fc;border:1px solid rgba(56,189,248,.3);padding:6px 14px;border-radius:20px;font-size:.85rem;font-weight:600;margin-bottom:14px}
+.hero h1{font-size:3rem;font-weight:700;line-height:1.2;margin-bottom:16px}
+.hero p{font-size:1.05rem;color:#cbd5e1;margin-bottom:30px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.btn-w{background:#fff;color:#0f172a;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:700;transition:.2s}
+.btn-w:hover{transform:translateY(-2px);background:#f1f5f9}
+.btn-o{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.35);color:#fff;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:600;transition:.2s}
+.btn-o:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.stats{display:flex;gap:40px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.15);padding-top:24px}
+.stat-item strong{display:block;font-size:1.2rem;color:var(--accent)}
+.stat-item span{font-size:.88rem;color:#cbd5e1}
+
+section{padding:65px 0}
+h2{font-size:1.9rem;font-weight:700;margin-bottom:8px;color:#0f172a}
+.sub{color:var(--muted);margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;margin-bottom:18px;box-shadow:0 4px 20px rgba(15,23,42,.04);transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,23,42,.08)}
+.p-row{display:grid;grid-template-columns:95px 1fr;gap:12px;margin-top:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:6px 14px;border-radius:8px;font-size:.88rem;font-weight:600}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.dot{display:inline-block;width:10px;height:10px;background:#2563eb;border-radius:50%;margin-right:10px}
+.edu-blue{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:18px;padding:28px}
+.edu-r{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.edu-r:last-child{border:none}
+.tl{border-left:3px solid #2563eb;padding-left:24px;margin-left:8px}
+.tl-i{position:relative;margin-bottom:26px}
+.tl-i::before{content:"";position:absolute;left:-32px;top:5px;width:13px;height:13px;background:#fff;border:3px solid #2563eb;border-radius:50%}
+.sample{border:1.5px dashed #ef4444;color:#ef4444;font-size:.75rem;padding:1px 8px;border-radius:6px;margin-left:8px}
+footer{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:70px 0 32px}
+.c-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:16px 22px;display:flex;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.c-box a{color:var(--accent);text-decoration:none;font-weight:600}
+.f-bot{border-top:1px solid rgba(255,255,255,.15);padding-top:24px;margin-top:45px;display:flex;justify-content:space-between;font-size:.9rem;color:#94a3b8}
+.f-bot a{color:#fff;text-decoration:none}
+@media(max-width:768px){.links{display:none}.m-btn{display:block}.g2,.p-row{grid-template-columns:1fr}.hero h1{font-size:2.3rem}}
+</style>
+</head>
+<body id="top">
+<header><div class="c nav">
+<a href="#top" class="logo"><span>●</span> <div data-km="ធី សុខឡេង" data-en="THY Sokleng">ធី សុខឡេង</div></a>
+<div class="nav-r">
+<div class="links">
+<a href="#projects" data-km="គម្រោង" data-en="Projects">គម្រោង</a>
+<a href="#about" data-km="អំពីខ្ញុំ" data-en="About">អំពីខ្ញុំ</a>
+<a href="#skills" data-km="ជំនាញ" data-en="Skills">ជំនាញ</a>
+<a href="#education" data-km="ការសិក្សា" data-en="Education">ការសិក្សា</a>
+<a href="#experience" data-km="បទពិសោធន៍" data-en="Experience">បទពិសោធន៍</a>
+<a href="#contact" class="btn-c" data-km="ទំនាក់ទំនង" data-en="Contact">ទំនាក់ទំនង</a>
+</div>
+<div class="lang"><button type="button" onclick="setLang('en')" id="b-en">EN</button><button type="button" onclick="setLang('km')" id="b-km" class="active">ខ្មែរ</button></div>
+<button type="button" class="m-btn" onclick="toggleM()" id="m-btn" data-km="ម៉ឺនុយ" data-en="Menu">ម៉ឺនុយ</button>
+</div></div>
+<div class="m-menu" id="m-menu">
+<a href="#projects" onclick="toggleM()" data-km="គម្រោង" data-en="Projects">គម្រោង</a>
+<a href="#about" onclick="toggleM()" data-km="អំពីខ្ញុំ" data-en="About">អំពីខ្ញុំ</a>
+<a href="#skills" onclick="toggleM()" data-km="ជំនាញ" data-en="Skills">ជំនាញ</a>
+<a href="#education" onclick="toggleM()" data-km="ការសិក្សា" data-en="Education">ការសិក្សា</a>
+<a href="#experience" onclick="toggleM()" data-km="បទពិសោធន៍" data-en="Experience">បទពិសោធន៍</a>
+<a href="#contact" onclick="toggleM()" data-km="ទំនាក់ទំនង" data-en="Contact">ទំនាក់ទំនង</a>
+</div></header>
+
+<div class="hero"><div class="c"><div class="hero-inner">
+<div class="avatar" style="overflow: hidden; padding: 0; width: 110px; height: 110px;"><img src="Amelia pic.jpg" alt="THY Sokleng" style="width: 100%; height: 100%; object-fit: cover; object-position: center 20%;"></div>
+
+<div class="badge" data-km="និស្សិតផ្នែកព័ត៌មានវិទ្យា • សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ" data-en="IT Student • Royal University of Phnom Penh">និស្សិតផ្នែកព័ត៌មានវិទ្យា • សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ</div>
+<h1 data-km="ធី សុខឡេង" data-en="THY Sokleng">ធី សុខឡេង</h1>
+<p data-km="ខ្ញុំកំពុងសិក្សាផ្នែកព័ត៌មានវិទ្យានៅ RUPP ហើយបង្កើតកម្មវិធីគេហទំព័រ ចាប់ពីអេក្រង់ដែលអ្នកប្រើប្រាស់ឃើញ រហូតដល់មូលដ្ឋានទិន្នន័យនៅពីក្រោយ។ ទំព័រនេះប្រមូលផ្តុំគម្រោងរបស់ខ្ញុំ ជំនាញដែលខ្ញុំកំពុងពង្រឹង និងរបៀបទាក់ទងមកខ្ញុំ។" data-en="I am studying Information Technology at RUPP and building web applications from user interfaces to backend databases. This page collects my projects, skills, and how to contact me.">ខ្ញុំកំពុងសិក្សាផ្នែកព័ត៌មានវិទ្យានៅ RUPP ហើយបង្កើតកម្មវិធីគេហទំព័រ ចាប់ពីអេក្រង់ដែលអ្នកប្រើប្រាស់ឃើញ រហូតដល់មូលដ្ឋានទិន្នន័យនៅពីក្រោយ។ ទំព័រនេះប្រមូលផ្តុំគម្រោងរបស់ខ្ញុំ ជំនាញដែលខ្ញុំកំពុងពង្រឹង និងរបៀបទាក់ទងមកខ្ញុំ។</p>
+<div class="btns">
+<a href="#projects" class="btn-w" data-km="មើលការងាររបស់ខ្ញុំ" data-en="View My Work">មើលការងាររបស់ខ្ញុំ</a>
+<a href="#contact" class="btn-o" data-km="ផ្ញើសារមកខ្ញុំ" data-en="Message Me">ផ្ញើសារមកខ្ញុំ</a>
+</div>
+<div class="stats">
+<div class="stat-item"><strong>RUPP</strong><span data-km="សាកលវិទ្យាល័យ" data-en="University">សាកលវិទ្យាល័យ</span></div>
+<div class="stat-item"><strong data-km="ព័ត៌មានវិទ្យា" data-en="IT">ព័ត៌មានវិទ្យា</strong><span data-km="ជំនាញសិក្សា" data-en="Major">ជំនាញសិក្សា</span></div>
+<div class="stat-item"><strong data-km="ភ្នំពេញ" data-en="Phnom Penh">ភ្នំពេញ</strong><span data-km="កម្ពុជា" data-en="Cambodia">កម្ពុជា</span></div>
+</div></div></div></div>
+
+<section id="projects"><div class="c">
+<h2 data-km="គម្រោងលេចធ្លោ" data-en="Featured Projects">គម្រោងលេចធ្លោ</h2>
+<p class="sub" data-km="គម្រោងនីមួយៗបង្ហាញពីបញ្ហា តួនាទីរបស់ខ្ញុំ ឧបករណ៍ដែលខ្ញុំបានប្រើ និងលទ្ធផល។" data-en="Each project highlights the problem, my role, tools used, and result.">គម្រោងនីមួយៗបង្ហាញពីបញ្ហា តួនាទីរបស់ខ្ញុំ ឧបករណ៍ដែលខ្ញុំបានប្រើ និងលទ្ធផល។</p>
+<div class="card">
+<h3 data-km="ប្រព័ន្ធចូលគណនីលើគេហទំព័រ (Web login)" data-en="Web Login System">ប្រព័ន្ធចូលគណនីលើគេហទំព័រ (Web login)</h3>
+<div class="p-row"><strong data-km="បញ្ហា" data-en="Problem">បញ្ហា</strong><span data-km="អ្នកប្រើប្រាស់ត្រូវការវិធីសុវត្ថិភាពដើម្បីបង្កើតគណនី និងចូលប្រើគេហទំព័រ។" data-en="Users need a secure way to register and log in.">អ្នកប្រើប្រាស់ត្រូវការវិធីសុវត្ថិភាពដើម្បីបង្កើតគណនី និងចូលប្រើគេហទំព័រ។</span></div>
+<div class="p-row"><strong data-km="តួនាទី" data-en="Role">តួនាទី</strong><span data-km="គម្រោងធ្វើតែម្នាក់ឯង៖ ខ្ញុំបានរចនា និងបង្កើតទាំងស្រុង ទាំងផ្នែក Front end និង Back end។" data-en="Solo project: Designed and built both Front-end and Back-end.">គម្រោងធ្វើតែម្នាក់ឯង៖ ខ្ញុំបានរចនា និងបង្កើតទាំងស្រុង ទាំងផ្នែក Front end និង Back end។</span></div>
+<div class="p-row"><strong data-km="លទ្ធផល" data-en="Result">លទ្ធផល</strong><span data-km="ប្រព័ន្ធចូលគណនីដែលដំណើរការបាន មានការចុះឈ្មោះ មុខងារចងចាំខ្ញុំ (Remember me) កំណត់ពាក្យសម្ងាត់ឡើងវិញតាមអ៊ីមែលដែលមានសុពលភាពមួយម៉ោង ការរក្សាទុកពាក្យសម្ងាត់ជាទម្រង់ Hash និងការចូលតាម Google។" data-en="Working login system with registration, Remember Me, 1-hour email password reset, hashed passwords, and Google Sign-In.">ប្រព័ន្ធចូលគណនីដែលដំណើរការបាន មានការចុះឈ្មោះ មុខងារចងចាំខ្ញុំ (Remember me) កំណត់ពាក្យសម្ងាត់ឡើងវិញតាមអ៊ីមែលដែលមានសុពលភាពមួយម៉ោង ការរក្សាទុកពាក្យសម្ងាត់ជាទម្រង់ Hash និងការចូលតាម Google។</span></div>
+<div class="tags"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">MySQL</span></div>
+</div>
+<div class="card">
+<h3 data-km="ប្រព័ន្ធគ្រប់គ្រងជំរឿន និងអត្រានុកូលដ្ឋាន (Population Census Portal)" data-en="Population Census & Civil Registry System">ប្រព័ន្ធគ្រប់គ្រងជំរឿន និងអត្រានុកូលដ្ឋាន (Population Census Portal)</h3>
+<div class="p-row"><strong data-km="បញ្ហា" data-en="Problem">បញ្ហា</strong><span data-km="ប្រជាពលរដ្ឋពិបាកក្នុងការធ្វើដំណើរទៅសាលាស្រុកច្រើនដង ដើម្បីស្នើសុំធ្វើសំបុត្រកំណើត និងកែប្រែសៀវភៅគ្រួសារ។" data-en="Citizens faced delays traveling repeatedly to district offices to apply for birth certificates and update family books.">ប្រជាពលរដ្ឋពិបាកក្នុងការធ្វើដំណើរទៅសាលាស្រុកច្រើនដង ដើម្បីស្នើសុំធ្វើសំបុត្រកំណើត និងកែប្រែសៀវភៅគ្រួសារ។</span></div>
+<div class="p-row"><strong data-km="តួនាទី" data-en="Role">តួនាទី</strong><span data-km="គម្រោងធ្វើជាក្រុម (RUPP)៖ រចនាផ្ទាំងប្រើប្រាស់ (UI) និងអភិវឌ្ឍមុខងារចុះឈ្មោះ ស្នើសុំឯកសារ និងប្រព័ន្ធពិនិត្យអនុម័តរបស់មន្ត្រី។" data-en="Group Project (RUPP): Designed the UI and developed citizen registration, document request forms, and admin approval queue features.">គម្រោងធ្វើជាក្រុម (RUPP)៖ រចនាផ្ទាំងប្រើប្រាស់ (UI) និងអភិវឌ្ឍមុខងារចុះឈ្មោះ ស្នើសុំឯកសារ និងប្រព័ន្ធពិនិត្យអនុម័តរបស់មន្ត្រី។</span></div>
+<div class="p-row"><strong data-km="លទ្ធផល" data-en="Result">លទ្ធផល</strong><span data-km="ប្រព័ន្ធគ្រប់គ្រងពេញលេញដែលមានគណនីប្រជាពលរដ្ឋ (Citizen) សម្រាប់បំពេញទម្រង់ស្នើសុំ និងគណនីមន្ត្រី (Admin) សម្រាប់ផ្ទៀងផ្ទាត់ អនុម័ត ឬបដិសេធ និងបោះពុម្ពឯកសារ។" data-en="A complete system with Citizen accounts to submit applications and track status, and Admin accounts to verify, approve/reject requests, and issue certificates.">ប្រព័ន្ធគ្រប់គ្រងពេញលេញដែលមានគណនីប្រជាពលរដ្ឋ (Citizen) សម្រាប់បំពេញទម្រង់ស្នើសុំ និងគណនីមន្ត្រី (Admin) សម្រាប់ផ្ទៀងផ្ទាត់ អនុម័ត ឬបដិសេធ និងបោះពុម្ពឯកសារ។</span></div>
+<div class="tags"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">UI/UX Design</span><span class="tag" data-km="ការងារជាក្រុម" data-en="Teamwork">ការងារជាក្រុម</span></div>
+</div>
+</div></section>
+
+
+<section id="about"><div class="c">
+<h2 data-km="អំពីខ្ញុំ" data-en="About Me">អំពីខ្ញុំ</h2>
+<div class="card">
+<p style="margin-bottom:14px" data-km="ខ្ញុំឈ្មោះ ធី សុខឡេង ជានិស្សិតផ្នែកព័ត៌មានវិទ្យានៅសាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ ប្រទេសកម្ពុជា។ ខ្ញុំចូលចិត្តស្វែងយល់ពីរបៀបដែលប្រព័ន្ធនានាដំណើរការ និងបង្កើតអ្វីៗដែលមនុស្សអាចប្រើប្រាស់បានពិតប្រាកដ។" data-en="My name is Thy Sokleng, an IT student at RUPP, Cambodia. I love learning how systems work and building things people can use.">ខ្ញុំឈ្មោះ ធី សុខឡេង ជានិស្សិតផ្នែកព័ត៌មានវិទ្យានៅសាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ ប្រទេសកម្ពុជា។ ខ្ញុំចូលចិត្តស្វែងយល់ពីរបៀបដែលប្រព័ន្ធនានាដំណើរការ និងបង្កើតអ្វីៗដែលមនុស្សអាចប្រើប្រាស់បានពិតប្រាកដ។</p>
+<p data-km="ខ្ញុំផ្តោតលើការបង្កើតកម្មវិធីគេហទំព័រ ចាប់ពីផ្នែក Front end ដែលស្អាត និងបង្ហាញបានល្អលើគ្រប់ទំហំអេក្រង់ រហូតដល់ផ្នែក Back end ដោយប្រើ PHP និង MySQL។ ខ្ញុំកំពុងស្វែងរកកម្មសិក្សា ដែលខ្ញុំអាចចូលរួមបង្កើតផលិតផលគេហទំព័រពិតប្រាកដ និងបន្តរៀនពីក្រុមការងារដែលមានបទពិសោធន៍។" data-en="I focus on building web applications, from responsive Front-end to Back-end with PHP and MySQL. I am seeking an internship to contribute to real web products.">ខ្ញុំផ្តោតលើការបង្កើតកម្មវិធីគេហទំព័រ ចាប់ពីផ្នែក Front end ដែលស្អាត និងបង្ហាញបានល្អលើគ្រប់ទំហំអេក្រង់ រហូតដល់ផ្នែក Back end ដោយប្រើ PHP និង MySQL។ ខ្ញុំកំពុងស្វែងរកកម្មសិក្សា ដែលខ្ញុំអាចចូលរួមបង្កើតផលិតផលគេហទំព័រពិតប្រាកដ និងបន្តរៀនពីក្រុមការងារដែលមានបទពិសោធន៍។</p>
+</div></div></section>
+
+<section id="skills"><div class="c">
+<h2 data-km="ជំនាញ" data-en="Skills">ជំនាញ</h2>
+<p class="sub" data-km="អ្វីដែលខ្ញុំប្រើដើម្បីបង្កើតកម្មវិធីគេហទំព័រ ចាប់ពីទំព័ររហូតដល់មូលដ្ឋានទិន្នន័យ។" data-en="What I use to build web applications from page to database.">អ្វីដែលខ្ញុំប្រើដើម្បីបង្កើតកម្មវិធីគេហទំព័រ ចាប់ពីទំព័ររហូតដល់មូលដ្ឋានទិន្នន័យ។</p>
+<div class="g2">
+<div class="card"><strong><span class="dot"></span><span data-km="ផ្នែកខាងមុខ (Front end)" data-en="Front-end">ផ្នែកខាងមុខ (Front end)</span></strong><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag" data-km="ការរចនាឆ្លើយតបគ្រប់អេក្រង់" data-en="Responsive Design">ការរចនាឆ្លើយតបគ្រប់អេក្រង់</span></div></div>
+<div class="card"><strong><span class="dot"></span><span data-km="ផ្នែកខាងក្រោយ (Back end)" data-en="Back-end">ផ្នែកខាងក្រោយ (Back end)</span></strong><div class="tags"><span class="tag">PHP</span><span class="tag">Java</span><span class="tag" data-km="Session និងការចូលគណនី" data-en="Sessions & Auth">Session និងការចូលគណនី</span><span class="tag" data-km="ការ Hash ពាក្យសម្ងាត់" data-en="Password Hashing">ការ Hash ពាក្យសម្ងាត់</span><span class="tag" data-km="កំណត់ពាក្យសម្ងាត់ឡើងវិញតាមអ៊ីមែល" data-en="Email Password Reset">កំណត់ពាក្យសម្ងាត់ឡើងវិញតាមអ៊ីមែល</span></div></div>
+<div class="card"><strong><span class="dot"></span><span data-km="មូលដ្ឋានទិន្នន័យ" data-en="Database">មូលដ្ឋានទិន្នន័យ</span></strong><div class="tags"><span class="tag">MySQL</span><span class="tag" data-km="ការសរសេរ SQL" data-en="SQL Queries">ការសរសេរ SQL</span><span class="tag" data-km="ការរចនាមូលដ្ឋានទិន្នន័យ" data-en="Database Design">ការរចនាមូលដ្ឋានទិន្នន័យ</span></div></div>
+<div class="card"><strong><span class="dot"></span><span data-km="ឧបករណ៍ និងការរចនា" data-en="Tools & Design">ឧបករណ៍ និងការរចនា</span></strong><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Photoshop</span><span class="tag">Illustrator</span><span class="tag" data-km="ការចូលតាម Google" data-en="Google Sign-In">ការចូលតាម Google</span></div></div>
+</div></div></section>
+
+
+<section id="education"><div class="c">
+<h2 data-km="ការសិក្សា" data-en="Education">ការសិក្សា</h2>
+<p class="sub" data-km="សញ្ញាបត្រ សាលារៀន វិញ្ញាបនបត្រ និងភាសា។" data-en="Degrees, schools, certificates, and languages.">សញ្ញាបត្រ សាលារៀន វិញ្ញាបនបត្រ និងភាសា។</p>
+<div class="g2" style="align-items: stretch;">
+<div class="edu-blue" style="background: #1d4ed8; display: flex; flex-direction: column; justify-content: center; height: 100%;">
+  <div class="edu-r"><small data-km="កំពុងសិក្សា" data-en="Currently Studying">កំពុងសិក្សា</small><div style="font-weight:700;font-size:1.15rem" data-km="សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ" data-en="Royal University of Phnom Penh">សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ</div><div data-km="បរិញ្ញាបត្រ ផ្នែកព័ត៌មានវិទ្យា" data-en="Bachelor of Information Technology">បរិញ្ញាបត្រ ផ្នែកព័ត៌មានវិទ្យា</div></div>
+  <div class="edu-r"><small data-km="ឆ្នាំសិក្សា" data-en="Academic Year">ឆ្នាំសិក្សា</small><div style="font-weight:700" data-km="២០២៤–២០២៨ (រំពឹងថានឹងបញ្ចប់)" data-en="2024–2028 (Expected)">២០២៤–២០២៨ (រំពឹងថានឹងបញ្ចប់)</div></div>
+  <div class="edu-r"><small>GPA</small><div style="font-weight:700">3.0</div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px;">
+  <div class="card" style="margin-bottom: 0;"><small style="color:#64748b" data-km="វិទ្យាល័យ" data-en="High School">វិទ្យាល័យ</small><div style="font-weight:700" data-km="វិទ្យាល័យក្រែក" data-en="Krek High School">វិទ្យាល័យក្រែក</div><div style="color:#475569;font-size:.9rem" data-km="ខេត្តត្បូងឃ្មុំ • 2020–2023" data-en="Tboung Khmum • 2020–2023">ខេត្តត្បូងឃ្មុំ • 2020–2023</div></div>
+  <div class="card" style="margin-bottom: 0;"><small style="color:#64748b" data-km="វិញ្ញាបនបត្រ" data-en="Certificate">វិញ្ញាបនបត្រ</small><div style="font-weight:700" data-km="សញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិ (បាក់ឌុប) — និទ្ទេស A" data-en="High School Diploma (Bac II) — Grade A">សញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិ (បាក់ឌុប) — និទ្ទេស A</div><div style="color:#475569;font-size:.9rem" data-km="បញ្ចប់ឆ្នាំ ២០២៣ • និទ្ទេស A" data-en="Graduated 2023 • Grade A">បញ្ចប់ឆ្នាំ ២០២៣ • និទ្ទេស A</div></div>
+  <div class="card" style="margin-bottom: 0;"><small style="color:#64748b" data-km="ភាសា" data-en="Languages">ភាសា</small><div style="font-weight:700" data-km="ខ្មែរ និងអង់គ្លេស" data-en="Khmer & English">ខ្មែរ និងអង់គ្លេស</div><div style="color:#475569;font-size:.9rem" data-km="ភាសាខ្មែរ៖ ភាសាកំណើត" data-en="Khmer: Native">ភាសាខ្មែរ៖ ភាសាកំណើត</div><div style="color:#475569;font-size:.9rem" data-km="ភាសាអង់គ្លេស៖ អាចសន្ទនាបាន" data-en="English: Conversational">ភាសាអង់គ្លេស៖ អាចសន្ទនាបាន</div></div>
+</div>
+</div></div></section>
+
+<section id="experience" style="border:none"><div class="c">
+<h2 data-km="បទពិសោធន៍" data-en="Experience">បទពិសោធន៍</h2>
+<p class="sub" data-km="ថ្មីបំផុតមុនគេ៖ ការងារ កម្មសិក្សា ការងារស្ម័គ្រចិត្ត ក្លឹប និងការប្រកួត។" data-en="Most recent first: jobs, internships, volunteering, clubs, and competitions.">ថ្មីបំផុតមុនគេ៖ ការងារ កម្មសិក្សា ការងារស្ម័គ្រចិត្ត ក្លឹប និងការប្រកួត។</p>
+<div class="tl">
+  <div class="tl-i">
+    <small style="color:#64748b;font-weight:600" data-km="រយៈពេល ៤ ខែ – បច្ចុប្បន្ន • ក្រុមហ៊ុនមេធាវី" data-en="4 Months – Present • Law Firm">រយៈពេល ៤ ខែ – បច្ចុប្បន្ន • ក្រុមហ៊ុនមេធាវី</small>
+    <div style="font-weight:700;font-size:1.1rem;margin:4px 0" data-km="អ្នករចនាក្រាហ្វិក (Graphic Designer) — ក្រុមហ៊ុនមេធាវី កម្ពុជាសហប្រតិបត្តិការអន្តរជាតិ (C.I.C)" data-en="Graphic Designer — Cambodia International Cooperation Law Firm (C.I.C)">អ្នករចនាក្រាហ្វិក (Graphic Designer) — ក្រុមហ៊ុនមេធាវី កម្ពុជាសហប្រតិបត្តិការអន្តរជាតិ (C.I.C)</div>
+    <p style="color:#475569" data-km="រចនាមាតិកាក្រាហ្វិក ឯកសារផ្សព្វផ្សាយ និងរូបភាពផ្លូវការសម្រាប់ក្រុមហ៊ុនមេធាវី ដោយរក្សាបាននូវភាពថ្លៃថ្នូរ និងស្តង់ដារវិជ្ជាជីវៈ។" data-en="Designed corporate visual materials, legal publications, and official digital graphics adhering to professional firm standards.">រចនាមាតិកាក្រាហ្វិក ឯកសារផ្សព្វផ្សាយ និងរូបភាពផ្លូវការសម្រាប់ក្រុមហ៊ុនមេធាវី ដោយរក្សាបាននូវភាពថ្លៃថ្នូរ និងស្តង់ដារវិជ្ជាជីវៈ។</p>
+  </div>
+  <div class="tl-i">
+    <small style="color:#64748b;font-weight:600" data-km="២០២៦ • គម្រោងសិក្សាជាក្រុម (RUPP)" data-en="2026 • Group Project (RUPP)">២០២៦ • គម្រោងសិក្សាជាក្រុម (RUPP)</small>
+    <div style="font-weight:700;font-size:1.1rem;margin:4px 0" data-km="អ្នកអភិវឌ្ឍន៍កម្មវិធី — ប្រព័ន្ធគ្រប់គ្រងជំរឿន និងឯកសារអត្រានុកូលដ្ឋាន" data-en="Software Developer — Population Census & Civil Registry System">អ្នកអភិវឌ្ឍន៍កម្មវិធី — ប្រព័ន្ធគ្រប់គ្រងជំរឿន និងឯកសារអត្រានុកូលដ្ឋាន</div>
+    <p style="color:#475569" data-km="សហការជាមួយក្រុមនិស្សិត RUPP បង្កើតកម្មវិធីគ្រប់គ្រងសៀវភៅគ្រួសារ និងសំបុត្រកំណើតសម្រាប់សាលាស្រុក ជួយឱ្យប្រជាពលរដ្ឋចុះឈ្មោះស្នើសុំតាមប្រព័ន្ធ និងមន្ត្រីអាចពិនិត្យអនុម័តឯកសារបានរហ័ស។" data-en="Collaborated in an RUPP student team to build a district-level family book and birth certificate management system, enabling citizens to submit online requests and officers to review and approve records efficiently.">សហការជាមួយក្រុមនិស្សិត RUPP បង្កើតកម្មវិធីគ្រប់គ្រងសៀវភៅគ្រួសារ និងសំបុត្រកំណើតសម្រាប់សាលាស្រុក ជួយឱ្យប្រជាពលរដ្ឋចុះឈ្មោះស្នើសុំតាមប្រព័ន្ធ និងមន្ត្រីអាចពិនិត្យអនុម័តឯកសារបានរហ័ស។</p>
+  </div>
+  <div class="tl-i">
+    <small style="color:#64748b;font-weight:600" data-km="រយៈពេល ១ ឆ្នាំ • ផលិតផលប្រេន (Brand Product)" data-en="1 Year • Brand Product">រយៈពេល ១ ឆ្នាំ • ផលិតផលប្រេន (Brand Product)</small>
+    <div style="font-weight:700;font-size:1.1rem;margin:4px 0" data-km="អ្នករចនាក្រាហ្វិក (Graphic Designer) — ផ្នែកផ្សព្វផ្សាយផលិតផល" data-en="Graphic Designer — Brand & Product Marketing">អ្នករចនាក្រាហ្វិក (Graphic Designer) — ផ្នែកផ្សព្វផ្សាយផលិតផល</div>
+    រចនារូបភាពផ្សព្វផ្សាយផលិតផល (Product Posters/Banners) និងមាតិកាទីផ្សារឌីជីថល ដើម្បីទាក់ទាញអតិថិជន និងពង្រឹងអត្តសញ្ញាណម៉ាកយីហោ។</p>
+  </div>
+  <div class="tl-i">
+    <small style="color:#64748b;font-weight:600" data-km="រយៈពេល ៦ ខែ • សេវាកម្មហិរញ្ញវត្ថុ" data-en="6 Months • Financial Services">រយៈពេល ៦ ខែ • សេវាកម្មហិរញ្ញវត្ថុ</small>
+    <div style="font-weight:700;font-size:1.1rem;margin:4px 0" data-km="អ្នករចនាក្រាហ្វិក (Graphic Designer) — ក្រុមហ៊ុនបញ្ចាំ វិស្ណុឃែស (Visnu Cash)" data-en="Graphic Designer — Visnu Cash Pawnshop">អ្នករចនាក្រាហ្វិក (Graphic Designer) — ក្រុមហ៊ុនបញ្ចាំ វិស្ណុឃែស (Visnu Cash)</div>
+    <p style="color:#475569" data-km="រចនាផ្ទាំងផ្សព្វផ្សាយ ខិត្តប័ណ្ណ និងរូបភាពសម្រាប់បណ្តាញសង្គម ដើម្បីផ្សព្វផ្សាយសេវាកម្មហិរញ្ញវត្ថុរបស់ក្រុមហ៊ុន។" data-en="Designed promotional posters, flyers, and social media graphics to communicate financial services to customers.">រចនាផ្ទាំងផ្សព្វផ្សាយ ខិត្តប័ណ្ណ និងរូបភាពសម្រាប់បណ្តាញសង្គម ដើម្បីផ្សព្វផ្សាយសេវាកម្មហិរញ្ញវត្ថុរបស់ក្រុមហ៊ុន។</p>
+  </div>
+</div></div></section>
+
+
+<footer id="contact"><div class="c g2">
+<div><h2 style="color:#fff;font-size:2rem;margin-bottom:12px" data-km="តោះធ្វើការជាមួយគ្នា" data-en="Let's Work Together">តោះធ្វើការជាមួយគ្នា</h2><p style="opacity:.9" data-km="ខ្ញុំត្រៀមខ្លួនសម្រាប់កម្មសិក្សា ការងារក្រៅម៉ោង និងគម្រោងនិស្សិត។ សូមផ្ញើសារមក ខ្ញុំនឹងឆ្លើយតបវិញ។" data-en="I'm open to internships, freelance work, and student projects. Send a message and I'll get back to you.">ខ្ញុំត្រៀមខ្លួនសម្រាប់កម្មសិក្សា ការងារក្រៅម៉ោង និងគម្រោងនិស្សិត។ សូមផ្ញើសារមក ខ្ញុំនឹងឆ្លើយតបវិញ។</p></div>
+<div>
+<div class="c-box"><strong data-km="អ៊ីមែល" data-en="Email">អ៊ីមែល</strong><a href="mailto:thy.sokleng.1423@rupp.edu.kh">thy.sokleng.1423@rupp.edu.kh</a></div>
+<div class="c-box"><strong>Telegram</strong><a href="https://t.me" target="_blank">097 312 9939</a></div>
+<div class="c-box"><strong data-km="ទីតាំង" data-en="Location">ទីតាំង</strong><span data-km="ភ្នំពេញ" data-en="Phnom Penh">ភ្នំពេញ</span></div>
+</div></div>
+<div class="c f-bot"><span data-km="© 2026 ធី សុខឡេង" data-en="© 2026 THY Sokleng">© 2026 ធី សុខឡេង</span><a href="#top" data-km="ត្រឡប់ទៅខាងលើ ↑" data-en="Back to top ↑">ត្រឡប់ទៅខាងលើ ↑</a></div>
+</footer>
+
+<script>
+function toggleM() {
+  var m = document.getElementById('m-menu');
+  var b = document.getElementById('m-btn');
+  m.classList.toggle('show');
+  var k = document.getElementById('b-km').classList.contains('active');
+  b.textContent = m.classList.contains('show') ? (k ? 'បិទ' : 'Close') : (k ? 'ម៉ឺនុយ' : 'Menu');
+}
+function setLang(l) {
+  document.getElementById('b-en').classList.toggle('active', l === 'en');
+  document.getElementById('b-km').classList.toggle('active', l === 'km');
+  var items = document.querySelectorAll('[data-km]');
+  for (var i = 0; i < items.length; i++) {
+    items[i].textContent = items[i].getAttribute('data-' + l);
+  }
+  if (document.getElementById('m-menu').classList.contains('show')) {
+    document.getElementById('m-btn').textContent = l === 'km' ? 'បិទ' : 'Close';
+  }
+}
+</script>
+</body>
+</html>
