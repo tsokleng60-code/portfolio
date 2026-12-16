@@ -60,6 +60,9 @@ h2{font-size:1.9rem;font-weight:700;margin-bottom:8px;color:#0f172a}
 .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;margin-bottom:18px;box-shadow:0 4px 20px rgba(15,23,42,.04);transition:.2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,23,42,.08)}
 .p-row{display:grid;grid-template-columns:95px 1fr;gap:12px;margin-top:14px}
+.p-img{width:100%;height:190px;background:#f1f5f9;border-radius:12px;margin-bottom:18px;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:.9rem;font-weight:600;overflow:hidden}
+.p-img img{width:100%;height:100%;object-fit:cover}
+
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .tag{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:6px 14px;border-radius:8px;font-size:.88rem;font-weight:600}
 .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -122,21 +125,25 @@ footer{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:70p
 <section id="projects"><div class="c">
 <h2 data-km="គម្រោងលេចធ្លោ" data-en="Featured Projects">គម្រោងលេចធ្លោ</h2>
 <p class="sub" data-km="គម្រោងនីមួយៗបង្ហាញពីបញ្ហា តួនាទីរបស់ខ្ញុំ ឧបករណ៍ដែលខ្ញុំបានប្រើ និងលទ្ធផល។" data-en="Each project highlights the problem, my role, tools used, and result.">គម្រោងនីមួយៗបង្ហាញពីបញ្ហា តួនាទីរបស់ខ្ញុំ ឧបករណ៍ដែលខ្ញុំបានប្រើ និងលទ្ធផល។</p>
-<div class="card">
-<h3 data-km="ប្រព័ន្ធចូលគណនីលើគេហទំព័រ (Web login)" data-en="Web Login System">ប្រព័ន្ធចូលគណនីលើគេហទំព័រ (Web login)</h3>
-<div class="p-row"><strong data-km="បញ្ហា" data-en="Problem">បញ្ហា</strong><span data-km="អ្នកប្រើប្រាស់ត្រូវការវិធីសុវត្ថិភាពដើម្បីបង្កើតគណនី និងចូលប្រើគេហទំព័រ។" data-en="Users need a secure way to register and log in.">អ្នកប្រើប្រាស់ត្រូវការវិធីសុវត្ថិភាពដើម្បីបង្កើតគណនី និងចូលប្រើគេហទំព័រ។</span></div>
-<div class="p-row"><strong data-km="តួនាទី" data-en="Role">តួនាទី</strong><span data-km="គម្រោងធ្វើតែម្នាក់ឯង៖ ខ្ញុំបានរចនា និងបង្កើតទាំងស្រុង ទាំងផ្នែក Front end និង Back end។" data-en="Solo project: Designed and built both Front-end and Back-end.">គម្រោងធ្វើតែម្នាក់ឯង៖ ខ្ញុំបានរចនា និងបង្កើតទាំងស្រុង ទាំងផ្នែក Front end និង Back end។</span></div>
-<div class="p-row"><strong data-km="លទ្ធផល" data-en="Result">លទ្ធផល</strong><span data-km="ប្រព័ន្ធចូលគណនីដែលដំណើរការបាន មានការចុះឈ្មោះ មុខងារចងចាំខ្ញុំ (Remember me) កំណត់ពាក្យសម្ងាត់ឡើងវិញតាមអ៊ីមែលដែលមានសុពលភាពមួយម៉ោង ការរក្សាទុកពាក្យសម្ងាត់ជាទម្រង់ Hash និងការចូលតាម Google។" data-en="Working login system with registration, Remember Me, 1-hour email password reset, hashed passwords, and Google Sign-In.">ប្រព័ន្ធចូលគណនីដែលដំណើរការបាន មានការចុះឈ្មោះ មុខងារចងចាំខ្ញុំ (Remember me) កំណត់ពាក្យសម្ងាត់ឡើងវិញតាមអ៊ីមែលដែលមានសុពលភាពមួយម៉ោង ការរក្សាទុកពាក្យសម្ងាត់ជាទម្រង់ Hash និងការចូលតាម Google។</span></div>
-<div class="tags"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">MySQL</span></div>
-</div>
-<div class="card">
-<h3 data-km="ប្រព័ន្ធគ្រប់គ្រងជំរឿន និងអត្រានុកូលដ្ឋាន (Population Census Portal)" data-en="Population Census & Civil Registry System">ប្រព័ន្ធគ្រប់គ្រងជំរឿន និងអត្រានុកូលដ្ឋាន (Population Census Portal)</h3>
-<div class="p-row"><strong data-km="បញ្ហា" data-en="Problem">បញ្ហា</strong><span data-km="ប្រជាពលរដ្ឋពិបាកក្នុងការធ្វើដំណើរទៅសាលាស្រុកច្រើនដង ដើម្បីស្នើសុំធ្វើសំបុត្រកំណើត និងកែប្រែសៀវភៅគ្រួសារ។" data-en="Citizens faced delays traveling repeatedly to district offices to apply for birth certificates and update family books.">ប្រជាពលរដ្ឋពិបាកក្នុងការធ្វើដំណើរទៅសាលាស្រុកច្រើនដង ដើម្បីស្នើសុំធ្វើសំបុត្រកំណើត និងកែប្រែសៀវភៅគ្រួសារ។</span></div>
-<div class="p-row"><strong data-km="តួនាទី" data-en="Role">តួនាទី</strong><span data-km="គម្រោងធ្វើជាក្រុម (RUPP)៖ រចនាផ្ទាំងប្រើប្រាស់ (UI) និងអភិវឌ្ឍមុខងារចុះឈ្មោះ ស្នើសុំឯកសារ និងប្រព័ន្ធពិនិត្យអនុម័តរបស់មន្ត្រី។" data-en="Group Project (RUPP): Designed the UI and developed citizen registration, document request forms, and admin approval queue features.">គម្រោងធ្វើជាក្រុម (RUPP)៖ រចនាផ្ទាំងប្រើប្រាស់ (UI) និងអភិវឌ្ឍមុខងារចុះឈ្មោះ ស្នើសុំឯកសារ និងប្រព័ន្ធពិនិត្យអនុម័តរបស់មន្ត្រី។</span></div>
-<div class="p-row"><strong data-km="លទ្ធផល" data-en="Result">លទ្ធផល</strong><span data-km="ប្រព័ន្ធគ្រប់គ្រងពេញលេញដែលមានគណនីប្រជាពលរដ្ឋ (Citizen) សម្រាប់បំពេញទម្រង់ស្នើសុំ និងគណនីមន្ត្រី (Admin) សម្រាប់ផ្ទៀងផ្ទាត់ អនុម័ត ឬបដិសេធ និងបោះពុម្ពឯកសារ។" data-en="A complete system with Citizen accounts to submit applications and track status, and Admin accounts to verify, approve/reject requests, and issue certificates.">ប្រព័ន្ធគ្រប់គ្រងពេញលេញដែលមានគណនីប្រជាពលរដ្ឋ (Citizen) សម្រាប់បំពេញទម្រង់ស្នើសុំ និងគណនីមន្ត្រី (Admin) សម្រាប់ផ្ទៀងផ្ទាត់ អនុម័ត ឬបដិសេធ និងបោះពុម្ពឯកសារ។</span></div>
-<div class="tags"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">UI/UX Design</span><span class="tag" data-km="ការងារជាក្រុម" data-en="Teamwork">ការងារជាក្រុម</span></div>
-</div>
-</div></section>
+<div class="g2">
+  <div class="card">
+    <div class="p-img"><img src="login.jpg" alt="Web Login System"></div>
+    <h3 data-km="ប្រព័ន្ធចូលគណនីលើគេហទំព័រ (Web login)" data-en="Web Login System">ប្រព័ន្ធចូលគណនីលើគេហទំព័រ (Web login)</h3>
+    <div class="p-row"><strong data-km="បញ្ហា" data-en="Problem">បញ្ហា</strong><span data-km="អ្នកប្រើប្រាស់ត្រូវការវិធីសុវត្ថិភាពដើម្បីបង្កើតគណនី និងចូលប្រើគេហទំព័រ។" data-en="Users need a secure way to register and log in.">អ្នកប្រើប្រាស់ត្រូវការវិធីសុវត្ថិភាពដើម្បីបង្កើតគណនី និងចូលប្រើគេហទំព័រ។</span></div>
+    <div class="p-row"><strong data-km="តួនាទី" data-en="Role">តួនាទី</strong><span data-km="គម្រោងធ្វើតែម្នាក់ឯង៖ ខ្ញុំបានរចនា និងបង្កើតទាំងស្រុង ទាំងផ្នែក Front end និង Back end។" data-en="Solo project: Designed and built both Front-end and Back-end.">គម្រោងធ្វើតែម្នាក់ឯង៖ ខ្ញុំបានរចនា និងបង្កើតទាំងស្រុង ទាំងផ្នែក Front end និង Back end។</span></div>
+    <div class="p-row"><strong data-km="លទ្ធផល" data-en="Result">លទ្ធផល</strong><span data-km="ប្រព័ន្ធចូលគណនីដែលដំណើរការបាន មានការចុះឈ្មោះ មុខងារចងចាំខ្ញុំ (Remember me) កំណត់ពាក្យសម្ងាត់ឡើងវិញតាមអ៊ីមែលដែលមានសុពលភាពមួយម៉ោង ការរក្សាទុកពាក្យសម្ងាត់ជាទម្រង់ Hash និងការចូលតាម Google។" data-en="Working login system with registration, Remember Me, 1-hour email password reset, hashed passwords, and Google Sign-In.">ប្រព័ន្ធចូលគណនីដែលដំណើរការបាន មានការចុះឈ្មោះ មុខងារចងចាំខ្ញុំ (Remember me) កំណត់ពាក្យសម្ងាត់ឡើងវិញតាមអ៊ីមែលដែលមានសុពលភាពមួយម៉ោង ការរក្សាទុកពាក្យសម្ងាត់ជាទម្រង់ Hash និងការចូលតាម Google។</span></div>
+    <div class="tags"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">MySQL</span></div>
+  </div>
+  <div class="card">
+   <div class="p-img"><img src="census.jpg" alt="Population Census System"></div>
+    <h3 data-km="ប្រព័ន្ធគ្រប់គ្រងជំរឿន និងអត្រានុកូលដ្ឋាន (Population Census)" data-en="Population Census & Civil Registry System">ប្រព័ន្ធគ្រប់គ្រងជំរឿន និងអត្រានុកូលដ្ឋាន (Population Census)</h3>
+    <div class="p-row"><strong data-km="បញ្ហា" data-en="Problem">បញ្ហា</strong><span data-km="ប្រជាពលរដ្ឋពិបាកក្នុងការធ្វើដំណើរទៅសាលាស្រុកច្រើនដង ដើម្បីស្នើសុំធ្វើសំបុត្រកំណើត និងកែប្រែសៀវភៅគ្រួសារ។" data-en="Citizens faced delays traveling repeatedly to district offices to apply for birth certificates and update family books.">ប្រជាពលរដ្ឋពិបាកក្នុងការធ្វើដំណើរទៅសាលាស្រុកច្រើនដង ដើម្បីស្នើសុំធ្វើសំបុត្រកំណើត និងកែប្រែសៀវភៅគ្រួសារ។</span></div>
+    <div class="p-row"><strong data-km="តួនាទី" data-en="Role">តួនាទី</strong><span data-km="គម្រោងធ្វើជាក្រុម (RUPP)៖ រចនាផ្ទាំងប្រើប្រាស់ (UI) និងអភិវឌ្ឍមុខងារចុះឈ្មោះ ស្នើសុំឯកសារ និងប្រព័ន្ធពិនិត្យអនុម័តរបស់មន្ត្រី។" data-en="Group Project (RUPP): Designed the UI and developed citizen registration, document request forms, and admin approval queue features.">គម្រោងធ្វើជាក្រុម (RUPP)៖ រចនាផ្ទាំងប្រើប្រាស់ (UI) និងអភិវឌ្ឍមុខងារចុះឈ្មោះ ស្នើសុំឯកសារ និងប្រព័ន្ធពិនិត្យអនុម័តរបស់មន្ត្រី។</span></div>
+    <div class="p-row"><strong data-km="លទ្ធផល" data-en="Result">លទ្ធផល</strong><span data-km="ប្រព័ន្ធគ្រប់គ្រងពេញលេញដែលមានគណនីប្រជាពលរដ្ឋ (Citizen) សម្រាប់បំពេញទម្រង់ស្នើសុំ និងគណនីមន្ត្រី (Admin) សម្រាប់ផ្ទៀងផ្ទាត់ អនុម័ត ឬបដិសេធ និងបោះពុម្ពឯកសារ។" data-en="A complete system with Citizen accounts to submit applications and track status, and Admin accounts to verify, approve/reject requests, and issue certificates.">ប្រព័ន្ធគ្រប់គ្រងពេញលេញដែលមានគណនីប្រជាពលរដ្ឋ (Citizen) សម្រាប់បំពេញទម្រង់ស្នើសុំ និងគណនីមន្ត្រី (Admin) សម្រាប់ផ្ទៀងផ្ទាត់ អនុម័ត ឬបដិសេធ និងបោះពុម្ពឯកសារ។</span></div>
+    <div class="tags"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">UI/UX Design</span><span class="tag" data-km="ការងារជាក្រុម" data-en="Teamwork">ការងារជាក្រុម</span></div>
+  </div>
+</div></div></section>
+
 
 
 <section id="about"><div class="c">
